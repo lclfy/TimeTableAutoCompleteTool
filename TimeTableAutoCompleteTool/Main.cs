@@ -87,9 +87,9 @@ namespace TimeTableAutoCompleteTool
         {
             
         };
-        string build = "build 95 - v20261011";
-        string readMe = "build95更新内容:\n" +
-            "预留新车次抬头X、T、K，新增车次AF-X、BF-X";
+        string build = "build 96 - v20261227";
+        string readMe = "build96更新内容:\n" +
+            "预留新车次抬头X、T、K，新增车次AF-X、BF-X，动车所问题修复";
         //综控可以读取07版Excel（运转仅03版）
         //230118，用3.5版本或者4.6.2
         public Main()
@@ -186,7 +186,7 @@ namespace TimeTableAutoCompleteTool
                 Size _size = new Size(Convert.ToInt32(210 * (dpiX/96)), Convert.ToInt32(345 * (dpiY/96)));
                 outputTB.Size = _size;
                 searchResult_tb.Size = _size;
-                hint_label.Text = "绿色为开行，红色为停开，蓝色为调令未含车次，黄色为次日接入车次。高峰/临客/周末在车次前含有标注\n*每次调图更换新时刻表后，请检查“加开车次”部分是否有误。";
+                hint_label.Text = "";
             }
             else if (radioButton2.Checked)
             {
@@ -642,7 +642,10 @@ namespace TimeTableAutoCompleteTool
                                             AllTrainNumberInOneRaw[m].Contains("（D") ||
                                             AllTrainNumberInOneRaw[m].Contains("（C") ||
                                             AllTrainNumberInOneRaw[m].Contains("（J") ||
-                                            AllTrainNumberInOneRaw[m].Contains("（0"))
+                                            AllTrainNumberInOneRaw[m].Contains("（0") ||
+                                            AllTrainNumberInOneRaw[m].Contains("（T") ||
+                                            AllTrainNumberInOneRaw[m].Contains("（K") ||
+                                            AllTrainNumberInOneRaw[m].Contains("（X"))
                                         {//找到标记
                                             stopped = true;
                                         }
@@ -924,12 +927,18 @@ namespace TimeTableAutoCompleteTool
                                    command[1].Contains("高峰G") ||
                                    command[1].Contains("高峰D") ||
                                    command[1].Contains("高峰C") ||
+                                                                      command[1].Contains("高峰K") ||
+                                   command[1].Contains("高峰T") ||
+                                   command[1].Contains("高峰X") ||
                                    command[1].Contains("高峰0") ||
                                    command[1].Contains("高峰线-") ||
                                    command[1].Contains("高峰线G") ||
                                    command[1].Contains("高峰线D") ||
                                    command[1].Contains("高峰线C") ||
-                                   command[1].Contains("高峰线0"))
+                                   command[1].Contains("高峰线0") ||
+                                   command[1].Contains("高峰线K") ||
+                                   command[1].Contains("高峰线T") ||
+                                   command[1].Contains("高峰线X"))
                                         {//有整行标注
                                             AllModels[cmCount].trainType = 1;
                                             rushHourTrain++;
@@ -938,11 +947,17 @@ namespace TimeTableAutoCompleteTool
                                    command[1].Contains("周末G") ||
                                    command[1].Contains("周末D") ||
                                    command[1].Contains("周末C") ||
+                                                                      command[1].Contains("周末K") ||
+                                   command[1].Contains("周末T") ||
+                                   command[1].Contains("周末X") ||
                                    command[1].Contains("周末0") ||
                                    command[1].Contains ("周末线-") ||
                                    command[1].Contains("周末线G") ||
                                    command[1].Contains("周末线D") ||
                                    command[1].Contains("周末线C") ||
+                                                                      command[1].Contains("周末线K") ||
+                                   command[1].Contains("周末线T") ||
+                                   command[1].Contains("周末线X") ||
                                    command[1].Contains("周末线0"))
                                         {
                                             AllModels[cmCount].trainType = 3;
@@ -952,11 +967,17 @@ namespace TimeTableAutoCompleteTool
                                    command[1].Contains("临客D") ||
                                    command[1].Contains("临客C") ||
                                    command[1].Contains("临客0") ||
+                                                                      command[1].Contains("临客K") ||
+                                   command[1].Contains("临客T") ||
+                                   command[1].Contains("临客X") ||
                                    command[1].Contains("临客-") ||
                                    command[1].Contains("临客线-") ||
                                    command[1].Contains("临客线G") ||
                                    command[1].Contains("临客线D") ||
                                    command[1].Contains("临客线C") ||
+                                                                      command[1].Contains("临客线K") ||
+                                   command[1].Contains("临客线T") ||
+                                   command[1].Contains("临客线X") ||
                                    command[1].Contains("临客线0"))
                                         {
                                             AllModels[cmCount].trainType = 2;
@@ -1515,7 +1536,10 @@ namespace TimeTableAutoCompleteTool
                         m1.trainNumber.Contains("DJ") ||
                         m1.trainNumber.Contains("0D") ||
                         m1.trainNumber.Contains("0G") ||
-                        m1.trainNumber.Contains("0C"))
+                        m1.trainNumber.Contains("0C") ||
+                        m1.trainNumber.Contains("0T") ||
+                        m1.trainNumber.Contains("0K") ||
+                        m1.trainNumber.Contains("0X"))
                         {
                             m1.psngerTrain = false;
                         }
@@ -1585,7 +1609,10 @@ namespace TimeTableAutoCompleteTool
                         model.trainNumber.Contains("DJ") ||
                         model.trainNumber.Contains("0D") ||
                         model.trainNumber.Contains("0G") ||
-                        model.trainNumber.Contains("0C"))
+                        model.trainNumber.Contains("0C") ||
+                        model.trainNumber.Contains("0K") ||
+                        model.trainNumber.Contains("0T") ||
+                        model.trainNumber.Contains("0X"))
                         {
                             model.psngerTrain = false;
                         }
@@ -3139,7 +3166,10 @@ namespace TimeTableAutoCompleteTool
                                                     !row.GetCell(j).ToString().Trim().Contains("0D") &&
                                                     !row.GetCell(j).ToString().Trim().Contains("0J") &&
                                                     !row.GetCell(j).ToString().Trim().Contains("0C") &&
-                                                    !row.GetCell(j).ToString().Trim().Contains("DJ"))
+                                                    !row.GetCell(j).ToString().Trim().Contains("DJ") &&
+                                                    !row.GetCell(j).ToString().Trim().Contains("0K") &&
+                                                    !row.GetCell(j).ToString().Trim().Contains("DT") &&
+                                                    !row.GetCell(j).ToString().Trim().Contains("DX"))
                                                 {
                                                     allPsngerTrainsCount++;
                                                     commandModel[ij].psngerTrain = true;
@@ -3347,7 +3377,10 @@ namespace TimeTableAutoCompleteTool
                                                     trainNum.Contains("0J") ||
                                                     trainNum.Contains("DJ") ||
                                                     trainNum.Contains("0D") ||
-                                                    trainNum.Contains("0C"))
+                                                    trainNum.Contains("0C") ||
+                                                    trainNum.Contains("0K") ||
+                                                    trainNum.Contains("0T") ||
+                                                    trainNum.Contains("0X"))
                                                 {
                                                     _cm.psngerTrain = false;
                                                 }
@@ -4928,10 +4961,7 @@ namespace TimeTableAutoCompleteTool
 
         private string checkingError(string rawTrainNumber,List<CommandModel> cModel, string cmdText, bool isYesterday = false)
         {
-            if(rawTrainNumber.Equals("G4821"))
-            {
-                int a = 0;
-            }
+
             string firstTrainNumber = "";
             string secondTrainNumber = "";
             if(rawTrainNumber == null)
@@ -5028,13 +5058,7 @@ namespace TimeTableAutoCompleteTool
                         {
                             continue;
                         }
-                        if (dailyScheduleModel[i].trainNumber.Trim().Contains("G2205"))
-                        {
-                            if (commandModel[j].trainNumber.Trim().Contains("G2205"))
-                            {
-                                int c = 0;
-                            }
-                        }
+
 
                         if (dailyScheduleModel[i].trainNumber.Trim().Split('/')[0].Trim().Equals(commandModel[j].trainNumber.Trim()) ||
                         dailyScheduleModel[i].trainNumber.Trim().Split('/')[0].Trim().Equals(commandModel[j].secondTrainNumber.Trim()))
@@ -5707,7 +5731,10 @@ namespace TimeTableAutoCompleteTool
                                 !commandModel[j].trainNumber.Contains("0J") &&
                                 !commandModel[j].trainNumber.Contains("DJ") &&
                                 !commandModel[j].trainNumber.Contains("0D") &&
-                                !commandModel[j].trainNumber.Contains("0C"))
+                                !commandModel[j].trainNumber.Contains("0C") &&
+                                !commandModel[j].trainNumber.Contains("0K") &&
+                                !commandModel[j].trainNumber.Contains("0T") &&
+                                !commandModel[j].trainNumber.Contains("0X"))
                             {
                                 DailySchedule _ds = new DailySchedule();
                                 _ds.id = counter;
@@ -5823,14 +5850,6 @@ namespace TimeTableAutoCompleteTool
                 bool hasGotOne = false;
                 for (int i = 0; i < emuCheckModel.Count; i++)
                 {
-                    if (emuCheckModel[i].trainNumber.Trim().Contains("0G370"))
-                    {
-                        int test = 0;
-                        if (commandModel[i].trainNumber.Trim().Contains("0G370"))
-                        {
-                            int test1 = 0;
-                        }
-                    }
                     if (emuCheckModel[i].trainNumber.Trim().Equals(commandModel[j].trainNumber.Trim()) ||
                         emuCheckModel[i].trainNumber.Trim().Equals(commandModel[j].secondTrainNumber.Trim()))
                     {//对比车次
@@ -5866,7 +5885,10 @@ namespace TimeTableAutoCompleteTool
                                 commandModel[j].trainNumber.Contains("0J") ||
                                 commandModel[j].trainNumber.Contains("DJ") ||
                                 commandModel[j].trainNumber.Contains("0D") ||
-                                commandModel[j].trainNumber.Contains("0C"))
+                                commandModel[j].trainNumber.Contains("0C") ||
+                                commandModel[j].trainNumber.Contains("0K") ||
+                                commandModel[j].trainNumber.Contains("0T") ||
+                                commandModel[j].trainNumber.Contains("0X"))
                             {
                                 EMUCheckModel _es = new EMUCheckModel();
                                 if (commandModel[j].secondTrainNumber.Equals("null"))
@@ -8995,6 +9017,9 @@ namespace TimeTableAutoCompleteTool
                                     _currentWork.Contains("0J") ||
                                     _currentWork.Contains("0C") ||
                                     _currentWork.Contains("0D") ||
+                                                                        _currentWork.Contains("0K") ||
+                                                                                                            _currentWork.Contains("0T") ||
+                                                                                                                                                _currentWork.Contains("0X") ||
                                     _currentWork.Contains("00")) &&
                                     _currentWork.Contains("次"))
                                 {
@@ -9125,6 +9150,9 @@ namespace TimeTableAutoCompleteTool
                                     _currentWork.Contains("0J") ||
                                     _currentWork.Contains("0C") ||
                                     _currentWork.Contains("0D") ||
+                                   _currentWork.Contains("0K") ||
+                                    _currentWork.Contains("0T") ||
+                                    _currentWork.Contains("0X") ||
                                     _currentWork.Contains("00")))
                             {
                                 //日期
